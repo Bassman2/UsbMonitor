@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+	  <AssemblyName>AvaloniaUsbMonitor</AssemblyName>
+	  <Version>3.5.0.0</Version>
+	  <SignAssembly>true</SignAssembly>
+	  <AssemblyOriginatorKeyFile>Bassman.snk</AssemblyOriginatorKeyFile>
+	  <Authors>Ralf Beckers</Authors>
+	  <Copyright>Copyright © 2017 - 2027 by Ralf Beckers</Copyright>
+	  <PackageLicenseExpression>MIT</PackageLicenseExpression>
+	  <PackageProjectUrl>https://github.com/Bassman2/UsbMonitor</PackageProjectUrl>
+	  <RepositoryUrl>https://github.com/Bassman2/UsbMonitor</RepositoryUrl>
+	  <RepositoryType>Github</RepositoryType>
+	  <ImplicitUsings>enable</ImplicitUsings>
+	  <Nullable>enable</Nullable>
+	  <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <Import Project="..\AvaloniaUsbMonitorShare\AvaloniaUsbMonitorShare.projitems" Label="Shared" />
+
+  <ItemGroup>
+	<PackageReference Include="Avalonia" Version="12.0.0" />
+  </ItemGroup>
+
+</Project>
