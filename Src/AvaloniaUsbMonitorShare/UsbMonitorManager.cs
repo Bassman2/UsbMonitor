@@ -22,7 +22,7 @@ namespace UsbMonitor
             if (OperatingSystem.IsWindows())
             {
                 hwnd = window.TryGetPlatformHandle()?.Handle ?? IntPtr.Zero;
-                Win32Properties.AddWndProcHookCallback(window, WndProcHook);
+                //Win32Properties.AddWndProcHookCallback(window, WndProcHook);
             }
 
             _backend = UsbBackendFactory.Create(this, hwnd);

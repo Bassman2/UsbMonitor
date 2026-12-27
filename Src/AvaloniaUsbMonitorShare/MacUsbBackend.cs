@@ -65,12 +65,12 @@ namespace UsbMonitor
             // Register for device arrival (IOServiceMatching dictionary is consumed by IOServiceAddMatchingNotification)
             IntPtr matchAdded = IOServiceMatching("IOUSBDevice");
             IOServiceAddMatchingNotification(_notifyPort, "IOServiceFirstMatch", matchAdded, &OnDeviceNotification, refCon, out _addedIterator);
-            DrainIterator(_addedIterator, notify: false);
+            DrainIterator(_addedIterator, notify: false, UsbDeviceChangeEvent.Arrival);
 
             // Register for device removal
             IntPtr matchRemoved = IOServiceMatching("IOUSBDevice");
             IOServiceAddMatchingNotification(_notifyPort, "IOServiceTerminate", matchRemoved, &OnDeviceNotification, refCon, out _removedIterator);
-            DrainIterator(_removedIterator, notify: false);
+            DrainIterator(_removedIterator, notify: false, UsbDeviceChangeEvent.RemoveComplete);
 
             // Block and process notifications until CFRunLoopStop is called
             CFRunLoopRun();
@@ -100,11 +100,12 @@ namespace UsbMonitor
         {
             if (refCon != IntPtr.Zero && GCHandle.FromIntPtr(refCon).Target is MacUsbBackend backend)
             {
-                backend.DrainIterator(iterator, notify: true);
+                var changeEvent = iterator == backend._addedIterator ? UsbDeviceChangeEvent.Arrival : UsbDeviceChangeEvent.RemoveComplete;
+                backend.DrainIterator(iterator, notify: true, changeEvent);
             }
         }
 
-        private void DrainIterator(uint iterator, bool notify)
+        private void DrainIterator(uint iterator, bool notify, UsbDeviceChangeEvent changeEvent)
         {
             uint device;
             while ((device = IOIteratorNext(iterator)) != 0)
@@ -113,7 +114,7 @@ namespace UsbMonitor
                 {
                     Dispatcher.UIThread.Post(() =>
                     {
-                        _events.CallUsbChanged(this, new UsbEventArgs());
+                        _events.CallUsbChanged(this, new UsbEventArgs(changeEvent));
                     });
                 }
 

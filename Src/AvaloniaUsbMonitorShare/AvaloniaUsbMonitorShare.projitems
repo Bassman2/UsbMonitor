@@ -13,6 +13,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)MacUsbBackend.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UsbBackendFactory.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UsbMonitorManager.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UsbMonitorWindow.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)WindowsUsbBackend.cs" />
   </ItemGroup>
 </Project>

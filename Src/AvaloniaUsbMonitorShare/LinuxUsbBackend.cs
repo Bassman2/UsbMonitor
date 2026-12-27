@@ -96,14 +96,11 @@ namespace UsbMonitor
 
                                 if (action is "add" or "remove")
                                 {
-                                    // Optional: Retrieve device details if needed for UsbEventDeviceInterfaceArgs
-                                    // string? vid = Marshal.PtrToStringUTF8(udev_device_get_sysattr_value(device, "idVendor"));
-                                    // string? pid = Marshal.PtrToStringUTF8(udev_device_get_sysattr_value(device, "idProduct"));
-                                    // string? devNode = Marshal.PtrToStringUTF8(udev_device_get_devnode(device));
+                                    var changeEvent = action == "add" ? UsbDeviceChangeEvent.Arrival : UsbDeviceChangeEvent.RemoveComplete;
 
                                     Dispatcher.UIThread.Post(() =>
                                     {
-                                        _events.CallUsbChanged(this, new UsbEventArgs());
+                                        _events.CallUsbChanged(this, new UsbEventArgs(changeEvent));
                                     });
                                 }
                             }

@@ -1,0 +1,19 @@
+<Project xmlns="http://microsoft.com">
+  
+  <PropertyGroup>
+    <_UsbMonitorAvaloniaVersion Condition="@(PackageReference->AnyHaveMetadataValue('Identity', 'Avalonia'))">
+      @(PackageReference->WithMetadataValue('Identity', 'Avalonia')->Metadata('Version'))
+    </_UsbMonitorAvaloniaVersion>
+    <_UsbMonitorAvaloniaVersion Condition="'$(_UsbMonitorAvaloniaVersion)' == '' and @(PackageVersion->AnyHaveMetadataValue('Identity', 'Avalonia'))">
+      @(PackageVersion->WithMetadataValue('Identity', 'Avalonia')->Metadata('Version'))
+    </_UsbMonitorAvaloniaVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="$(MSBuildThisFileDirectory)wpf\*.dll" Condition="'$(UseWPF)' == 'true' or ('$(TargetFrameworkIdentifier)' == '.NETFramework' and '@(Reference->AnyHaveMetadataValue('Identity', 'PresentationFramework'))')" />
+    <Reference Include="$(MSBuildThisFileDirectory)winforms\*.dll" Condition="'$(UseWindowsForms)' == 'true' and '$(UseWPF)' != 'true'" />
+    <Reference Include="$(MSBuildThisFileDirectory)avalonia11\*.dll" Condition="'$(_UsbMonitorAvaloniaVersion)' != '' and $(_UsbMonitorAvaloniaVersion.StartsWith('11.'))" />
+    <Reference Include="$(MSBuildThisFileDirectory)avalonia12\*.dll" Condition="'$(_UsbMonitorAvaloniaVersion)' != '' and $(_UsbMonitorAvaloniaVersion.StartsWith('12.'))" />
+  </ItemGroup>
+
+</Project>

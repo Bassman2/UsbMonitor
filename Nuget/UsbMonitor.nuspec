@@ -1,0 +1,122 @@
+<?xml version="1.0"?>
+<package>
+  <metadata>
+    <id>UsbMonitor</id>
+    <version>3.6.100-beta.1</version>
+    <title>UsbMonitor</title>
+    <authors>Ralf Beckers</authors>
+    <owners>Ralf Beckers</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <license type="expression">MIT</license>
+    <licenseUrl>https://licenses.nuget.org/MIT</licenseUrl>
+    <projectUrl>https://github.com/Bassman2/UsbMonitor</projectUrl>
+    <description>WPF implementation of a USB monitor to signal if a USB device is plugged in or out. This implementation if Forms free and can also be used by MVVM.</description>
+    <releaseNotes>.NET 11 added</releaseNotes>
+    <copyright>Copyright © 2017 - 2027 by Ralf Beckers</copyright>
+    <repository type="git" url="https://github.com/Bassman2/UsbMonitor" />
+    <tags>Forms, WPF and Avalonia USB Monitor</tags>
+    <readme>docs\README.md</readme>
+    <dependencies>
+	  <group targetFramework="net11.0" />
+      <group targetFramework="net10.0" />
+	  <group targetFramework="net11.0-windows7.0" />
+	  <group targetFramework="net10.0-windows7.0" />
+      <group targetFramework="net9.0-windows7.0" />
+      <group targetFramework="net8.0-windows7.0" />
+      <group targetFramework="net7.0-windows7.0" />
+      <group targetFramework="net6.0-windows7.0" />
+      <group targetFramework=".NETFramework4.8" />
+    </dependencies>
+  </metadata>
+  
+  <files>
+    <!-- ==================== .NET 11.0 (Avalonia) ==================== -->
+    <file src="UsbMonitor.targets" target="build\net11.0\UsbMonitor.targets" />
+    <file src="UsbMonitor.targets" target="buildTransitive\net11.0\UsbMonitor.targets" />
+    <file src="..\Src\Avalonia12UsbMonitor110\bin\Release\net11.0\AvaloniaUsbMonitor.dll" target="build\net11.0\avalonia12\" />
+    <file src="..\Src\Avalonia11UsbMonitor110\bin\Release\net11.0\AvaloniaUsbMonitor.dll" target="build\net11.0\avalonia11\" />
+
+    <!-- ==================== .NET 11.0 Windows (WPF, WinForms, Avalonia) ==================== -->
+    <file src="UsbMonitor.targets" target="build\net11.0-windows7.0\UsbMonitor.targets" />
+    <file src="UsbMonitor.targets" target="buildTransitive\net11.0-windows7.0\UsbMonitor.targets" />
+    <file src="..\Src\WpfUsbMonitor110\bin\Release\net11.0-windows7.0\*.dll" target="build\net11.0-windows7.0\wpf\" />
+    <file src="..\Src\WpfUsbMonitor110\bin\Release\net11.0-windows7.0\*.xml" target="build\net11.0-windows7.0\wpf\" />
+    <file src="..\Src\FormsUsbMonitor110\bin\Release\net11.0-windows7.0\*.dll" target="build\net11.0-windows7.0\winforms\" />
+    <file src="..\Src\FormsUsbMonitor110\bin\Release\net11.0-windows7.0\*.xml" target="build\net11.0-windows7.0\winforms\" />
+    <file src="..\Src\Avalonia12UsbMonitor110\bin\Release\net11.0\AvaloniaUsbMonitor.dll" target="build\net11.0-windows7.0\avalonia12\" />
+    <file src="..\Src\Avalonia11UsbMonitor110\bin\Release\net11.0\AvaloniaUsbMonitor.dll" target="build\net11.0-windows7.0\avalonia11\" />
+
+    <!-- ==================== .NET 10.0 (Avalonia) ==================== -->
+    <file src="UsbMonitor.targets" target="build\net10.0\UsbMonitor.targets" />
+    <file src="UsbMonitor.targets" target="buildTransitive\net10.0\UsbMonitor.targets" />
+    <file src="..\Src\Avalonia12UsbMonitor100\bin\Release\net10.0\AvaloniaUsbMonitor.dll" target="build\net10.0\avalonia12\" />
+    <file src="..\Src\Avalonia11UsbMonitor100\bin\Release\net10.0\AvaloniaUsbMonitor.dll" target="build\net10.0\avalonia11\" />
+
+    <!-- ==================== .NET 10.0 Windows (WPF, WinForms, Avalonia) ==================== -->
+    <file src="UsbMonitor.targets" target="build\net10.0-windows7.0\UsbMonitor.targets" />
+    <file src="UsbMonitor.targets" target="buildTransitive\net10.0-windows7.0\UsbMonitor.targets" />
+    <file src="..\Src\WpfUsbMonitor100\bin\Release\net10.0-windows7.0\*.dll" target="build\net10.0-windows7.0\wpf\" />
+    <file src="..\Src\WpfUsbMonitor100\bin\Release\net10.0-windows7.0\*.xml" target="build\net10.0-windows7.0\wpf\" />
+    <file src="..\Src\FormsUsbMonitor100\bin\Release\net10.0-windows7.0\*.dll" target="build\net10.0-windows7.0\winforms\" />
+    <file src="..\Src\FormsUsbMonitor100\bin\Release\net10.0-windows7.0\*.xml" target="build\net10.0-windows7.0\winforms\" />
+    <file src="..\Src\Avalonia12UsbMonitor100\bin\Release\net10.0\AvaloniaUsbMonitor.dll" target="build\net10.0-windows7.0\avalonia12\" />
+    <file src="..\Src\Avalonia11UsbMonitor100\bin\Release\net10.0\AvaloniaUsbMonitor.dll" target="build\net10.0-windows7.0\avalonia11\" />
+
+    <!-- ==================== .NET 9.0 Windows (WPF & WinForms) ==================== -->
+    <file src="UsbMonitor.targets" target="build\net9.0-windows7.0\UsbMonitor.targets" />
+    <file src="UsbMonitor.targets" target="buildTransitive\net9.0-windows7.0\UsbMonitor.targets" />
+    <file src="..\Src\WpfUsbMonitor90\bin\Release\net9.0-windows7.0\*.dll" target="build\net9.0-windows7.0\wpf\" />
+    <file src="..\Src\WpfUsbMonitor90\bin\Release\net9.0-windows7.0\*.xml" target="build\net9.0-windows7.0\wpf\" />
+    <file src="..\Src\FormsUsbMonitor90\bin\Release\net9.0-windows7.0\*.dll" target="build\net9.0-windows7.0\winforms\" />
+    <file src="..\Src\FormsUsbMonitor90\bin\Release\net9.0-windows7.0\*.xml" target="build\net9.0-windows7.0\winforms\" />
+
+    <!-- ==================== .NET 8.0 Windows (WPF & WinForms) ==================== -->
+    <file src="UsbMonitor.targets" target="build\net8.0-windows7.0\UsbMonitor.targets" />
+    <file src="UsbMonitor.targets" target="buildTransitive\net8.0-windows7.0\UsbMonitor.targets" />
+    <file src="..\Src\WpfUsbMonitor80\bin\Release\net8.0-windows7.0\*.dll" target="build\net8.0-windows7.0\wpf\" />
+    <file src="..\Src\WpfUsbMonitor80\bin\Release\net8.0-windows7.0\*.xml" target="build\net8.0-windows7.0\wpf\" />
+    <file src="..\Src\FormsUsbMonitor80\bin\Release\net8.0-windows7.0\*.dll" target="build\net8.0-windows7.0\winforms\" />
+    <file src="..\Src\FormsUsbMonitor80\bin\Release\net8.0-windows7.0\*.xml" target="build\net8.0-windows7.0\winforms\" />
+
+    <!-- ==================== .NET 7.0 Windows (WPF & WinForms) ==================== -->
+    <file src="UsbMonitor.targets" target="build\net7.0-windows7.0\UsbMonitor.targets" />
+    <file src="UsbMonitor.targets" target="buildTransitive\net7.0-windows7.0\UsbMonitor.targets" />
+    <file src="..\Src\WpfUsbMonitor70\bin\Release\net7.0-windows7.0\*.dll" target="build\net7.0-windows7.0\wpf\" />
+    <file src="..\Src\WpfUsbMonitor70\bin\Release\net7.0-windows7.0\*.xml" target="build\net7.0-windows7.0\wpf\" />
+    <file src="..\Src\FormsUsbMonitor70\bin\Release\net7.0-windows7.0\*.dll" target="build\net7.0-windows7.0\winforms\" />
+    <file src="..\Src\FormsUsbMonitor70\bin\Release\net7.0-windows7.0\*.xml" target="build\net7.0-windows7.0\winforms\" />
+
+    <!-- ==================== .NET 6.0 Windows (WPF & WinForms) ==================== -->
+    <file src="UsbMonitor.targets" target="build\net6.0-windows7.0\UsbMonitor.targets" />
+    <file src="UsbMonitor.targets" target="buildTransitive\net6.0-windows7.0\UsbMonitor.targets" />
+    <file src="..\Src\WpfUsbMonitor60\bin\Release\net6.0-windows7.0\*.dll" target="build\net6.0-windows7.0\wpf\" />
+    <file src="..\Src\WpfUsbMonitor60\bin\Release\net6.0-windows7.0\*.xml" target="build\net6.0-windows7.0\wpf\" />
+    <file src="..\Src\FormsUsbMonitor60\bin\Release\net6.0-windows7.0\*.dll" target="build\net6.0-windows7.0\winforms\" />
+    <file src="..\Src\FormsUsbMonitor60\bin\Release\net6.0-windows7.0\*.xml" target="build\net6.0-windows7.0\winforms\" />
+
+    <!-- ==================== .NET Framework 4.8 (WPF & WinForms) ==================== -->
+    <file src="UsbMonitor.targets" target="build\net48\UsbMonitor.targets" />
+    <file src="UsbMonitor.targets" target="buildTransitive\net48\UsbMonitor.targets" />
+    <file src="..\Src\WpfUsbMonitor48\bin\Release\*.dll" target="build\net48\wpf\" />
+    <file src="..\Src\WpfUsbMonitor48\bin\Release\*.xml" target="build\net48\wpf\" />
+    <file src="..\Src\FormsUsbMonitor48\bin\Release\*.dll" target="build\net48\winforms\" />
+    <file src="..\Src\FormsUsbMonitor48\bin\Release\*.xml" target="build\net48\winforms\" />
+
+    <!-- ==================== Dokumentation & Lizenz ==================== -->
+    <file src="..\README.md" target="docs\" />
+    <file src="..\LICENSE*" target="content/" />
+	
+	<!-- ==================== NuGet TFM Marker (_._) gegen NU5127 / NU5128 ==================== -->
+    <file src="_._" target="lib\net11.0\_._" />
+    <file src="_._" target="lib\net11.0-windows7.0\_._" />
+    <file src="_._" target="lib\net10.0\_._" />
+    <file src="_._" target="lib\net10.0-windows7.0\_._" />
+    <file src="_._" target="lib\net9.0-windows7.0\_._" />
+    <file src="_._" target="lib\net8.0-windows7.0\_._" />
+    <file src="_._" target="lib\net7.0-windows7.0\_._" />
+    <file src="_._" target="lib\net6.0-windows7.0\_._" />
+    <file src="_._" target="lib\net48\_._" />
+  </files>
+
+
+</package>
