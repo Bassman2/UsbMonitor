@@ -33,15 +33,15 @@ namespace UsbMonitor
             }
         }
 
-        /// <summary>
-        /// Enables USB device notifications.
-        /// </summary>
-        public void Start() => _backend.Start();
+        ///// <summary>
+        ///// Enables USB device notifications.
+        ///// </summary>
+        //public void Start() => _backend.Start();
 
-        /// <summary>
-        /// Disables USB device notifications.
-        /// </summary>
-        public void Stop() => _backend.Stop();
+        ///// <summary>
+        ///// Disables USB device notifications.
+        ///// </summary>
+        //public void Stop() => _backend.Stop();
 
         /// <inheritdoc />
         public void Dispose()

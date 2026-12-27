@@ -80,8 +80,10 @@
     <Project Path="Demo/Demo Share/WpfDeviceCatcherOverrideShare/WpfDeviceCatcherOverrideShare.shproj" />
   </Folder>
   <Folder Name="/Src/">
-    <Project Path="Src/AvaloniaUsbMonitor100/Avalonia11UsbMonitor100.csproj" Id="af77cca0-292e-4345-9015-225710b86705" />
-    <Project Path="Src/AvaloniaUsbMonitor110/Avalonia11UsbMonitor110.csproj" Id="451d9ae9-9e5d-4491-b942-e411929695b4" />
+    <Project Path="Src/Avalonia11UsbMonitor100/Avalonia11UsbMonitor100.csproj" />
+    <Project Path="Src/Avalonia11UsbMonitor110/Avalonia11UsbMonitor110.csproj" />
+    <Project Path="Src/Avalonia12UsbMonitor100/Avalonia12UsbMonitor100.csproj" />
+    <Project Path="Src/Avalonia12UsbMonitor110/Avalonia12UsbMonitor110.csproj" />
     <Project Path="Src/AvaloniaUsbMonitorShare/AvaloniaUsbMonitorShare.shproj" Id="dcc78fea-8f6b-49a3-97e4-6e844cbc3821" />
     <Project Path="Src/AvaloniaWinUsbMonitorShare/AvaloniaWinUsbMonitorShare.shproj" Id="7aa7b845-030d-4bcd-9306-71c66cf3c8b3" />
     <Project Path="Src/FormsUsbMonitor100/FormsUsbMonitor100.csproj" />

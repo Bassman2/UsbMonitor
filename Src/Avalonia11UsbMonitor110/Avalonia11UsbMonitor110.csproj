@@ -19,6 +19,8 @@
 
   <Import Project="..\AvaloniaUsbMonitorShare\AvaloniaUsbMonitorShare.projitems" Label="Shared" />
 
+  <Import Project="..\UsbMonitorShare\UsbMonitorShare.projitems" Label="Shared" />
+
   <ItemGroup>
 	<PackageReference Include="Avalonia" Version="11.0.0" />
   </ItemGroup>
